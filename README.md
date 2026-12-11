@@ -21,7 +21,7 @@ Everything runs on your own machine. No photo or record is sent anywhere.
 On Windows, do this in the Ubuntu window, and keep the project in your Ubuntu home folder.
 
 ```bash
-git clone <this repository's address> vehicle-recognition
+git clone https://github.com/vaidyapavan/vehicle-recognition.git vehicle-recognition
 cd vehicle-recognition
 scripts/install.sh      # once. Downloads about 6 GB. If it stops, run it again
 scripts/start.sh        # then open http://localhost:8770
