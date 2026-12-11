@@ -33,7 +33,7 @@ echo "4 of 5  Models"
 fetch() {   # address, file, checksum
   if [[ -f $2 ]] && echo "$3  $2" | sha256sum -c --status; then return; fi
   mkdir -p "$(dirname "$2")"
-  curl -fL --retry 5 -C - -o "$2.part" "$1"
+  curl -fL --retry 5 --speed-limit 1000 --speed-time 60 -C - -o "$2.part" "$1"
   echo "$3  $2.part" | sha256sum -c --status || { rm -f "$2.part"; stop "$2 did not download properly. Run this again."; }
   mv "$2.part" "$2"
 }
