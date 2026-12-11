@@ -1,0 +1,10 @@
+{
+  "name": "dinov2_clip_lda",
+  "version": 2,
+  "embedding": "DINOv2 ViT-B/14 (Apache 2.0) and CLIP ViT-B/16 (MIT), whole vehicle and front",
+  "same_at": 0.9338,
+  "different_at": 0.3775,
+  "chosen_on": "531 development vehicles, 296 same-vehicle pairs, 5 folds",
+  "max_false_accept": 0.01,
+  "max_false_reject": 0.02
+}

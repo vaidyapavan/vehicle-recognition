@@ -1,0 +1,5 @@
+plate_model: models/plate_detector      # folder with model.json
+ocr_python: ~/miniforge3/envs/vrs-ocr/bin/python
+ocr_timeout_s: 30
+trust_at: 0.5       # below this confidence a person should check the number
+max_plates: 4       # per photo

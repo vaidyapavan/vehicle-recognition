@@ -1,0 +1,26 @@
+# What the application and its tests need, at the exact versions that were tested. Used by scripts/install.sh.
+# Training and accelerated detection need more: vrs.txt.
+--extra-index-url https://download.pytorch.org/whl/cu126
+-c vrs.lock.txt
+torch
+torchvision
+ultralytics
+timm
+opencv-python
+numpy
+pillow
+pyyaml
+scipy
+matplotlib
+fastapi
+pydantic
+uvicorn[standard]
+sqlalchemy
+alembic
+psycopg[binary]
+python-multipart
+python-docx
+httpx
+httpx2
+tzdata
+pytest

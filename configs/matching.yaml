@@ -1,0 +1,3 @@
+matcher: models/matcher             # folder with calibration.npz and model.json
+vehicle_model: models/pretrained/yolo11m.pt
+vehicle_confidence: 0.3

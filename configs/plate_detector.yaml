@@ -1,0 +1,39 @@
+# Plate detector training. See scripts/train_plate.py.
+data: data/processed/npds_yolo/data.yaml
+runs: runs/plate
+gpu_memory_gb: 25        # hard cap for the training process, as allowed by the owner on 2026-12-10. The GPU is shared
+reserve_gb: 7            # do not start unless this much would still be free for other users
+
+models:                  # YOLO11s at batch 128 took 30 GB, too much for a shared card
+  yolo11s: {weights: yolo11s.pt, batch: 64}
+  yolo11m: {weights: yolo11m.pt, batch: 40}
+
+train:
+  imgsz: 640
+  epochs: 150
+  patience: 20
+  amp: true
+  cos_lr: true
+  seed: 0
+  # Set by hand. "auto" picks rates of 0.01 to 0.03, meant for training from scratch, and wrecked the pretrained weights:
+  # validation mAP50 fell from 0.95 to 0.09 by epoch 3.
+  optimizer: AdamW
+  lr0: 0.0005
+  lrf: 0.02
+  weight_decay: 0.0005
+  warmup_epochs: 2
+  warmup_bias_lr: 0.0005
+  workers: 14
+  cache: ram
+  # Plate-safe geometry: no flips, small turns.
+  fliplr: 0.0
+  flipud: 0.0
+  degrees: 5.0
+  shear: 2.0
+  translate: 0.1
+  scale: 0.5
+  mosaic: 1.0
+  close_mosaic: 15
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4

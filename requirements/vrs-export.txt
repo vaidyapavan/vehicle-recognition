@@ -1,0 +1,4 @@
+# TensorRT export only. A copy of `vrs` plus ModelOpt, which needs older ONNX packages than `vrs` has:
+#   ~/miniforge3/bin/conda create -n vrs-export --clone vrs
+#   ~/miniforge3/envs/vrs-export/bin/pip install -r requirements/vrs-export.txt
+nvidia-modelopt[onnx]==0.49.0

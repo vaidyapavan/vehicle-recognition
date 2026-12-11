@@ -1,0 +1,30 @@
+# Main environment "vrs": detection, matching, API, reports.
+# Install: pip install -r requirements/vrs.txt
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+# Pin the cu126 build: PyPI has a newer generic one that does not match this torch ("torchvision::nms does not exist")
+torchvision==0.29.1+cu126
+ultralytics
+pyyaml
+pytest
+
+# Phase 2: training augmentation and fast inference
+scipy
+pydantic
+onnx
+onnxslim
+onnxruntime-gpu
+tensorrt-cu12==11.5.0.63
+
+# Phase 4: image embeddings (DINOv2, CLIP)
+timm
+
+# Phase 5: web application, database and reports
+fastapi
+uvicorn[standard]
+sqlalchemy>=2
+alembic
+psycopg[binary]
+python-multipart
+httpx
+python-docx

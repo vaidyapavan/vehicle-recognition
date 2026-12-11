@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+
+# Data, weights and generated output: large, or contain client images
+data/raw/**
+data/processed/**
+data/site*/**
+models/**
+runs/
+logs/**
+reports/**
+backups/
+reports_demo/
+reports_test/
+*.pt
+*.onnx
+*.engine
+*.torchscript
+# Small enough for git, so that a clone can run
+!models/plate_detector/plate_yolo11s_v1.pt
+!models/matcher/calibration.npz
+!models/pretrained/yolo11m.pt
+!**/.gitkeep
+!data/**/
+!models/**/
+!models/**/model.json
+!logs/**/
+!reports/**/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

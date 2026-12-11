@@ -1,0 +1,24 @@
+# The database. The application itself runs outside Docker, see docs/RUNBOOK.md.
+name: vrs
+services:
+  db:
+    image: postgres:16
+    container_name: vrs-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vrs
+      POSTGRES_PASSWORD: ${VRS_DB_PASSWORD:?run scripts/setup.sh first}
+      POSTGRES_DB: vrs
+      TZ: Asia/Kolkata
+    ports: ["127.0.0.1:${VRS_DB_PORT:-5470}:5432"]      # this machine only
+    volumes: ["vrs-db:/var/lib/postgresql/data"]
+    mem_limit: 1g
+    cpus: 2
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vrs"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
+volumes:
+  vrs-db:

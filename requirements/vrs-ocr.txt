@@ -1,0 +1,6 @@
+# OCR environment "vrs-ocr": PaddleOCR only, kept apart from PyTorch so the CUDA libraries cannot clash.
+# Install: pip install -r requirements/vrs-ocr.txt
+--extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu126/
+paddlepaddle-gpu==3.3.1
+paddleocr
+pyyaml

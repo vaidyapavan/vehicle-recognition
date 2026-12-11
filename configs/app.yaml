@@ -1,0 +1,8 @@
+# Cameras at the weighbridge. `source` is an RTSP address, a USB camera number, or a file.
+# cameras:
+#   - {name: Front, source: "rtsp://user:password@192.168.1.50:554/stream1"}
+#   - {name: USB, source: 0}
+cameras: []
+max_image_mb: 15
+computer_camera: false      # true lets operators take photos with their own computer's or phone's camera
+allow_sign_up: true         # false stops new people making an account from the sign-in page

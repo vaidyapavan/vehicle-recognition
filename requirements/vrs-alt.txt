@@ -1,0 +1,2 @@
+# Load tests only. Not used by the running system.
+locust==2.48.0

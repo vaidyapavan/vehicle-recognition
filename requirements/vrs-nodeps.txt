@@ -1,0 +1,7 @@
+# Install after vrs.txt: pip install --no-deps -r requirements/vrs-nodeps.txt
+# Albumentations insists on opencv-python-headless, which would overwrite the files of the opencv-python that
+# Ultralytics uses. So `pip check` reports opencv-python-headless as missing, and that is expected.
+albumentations==2.0.8
+albucore==0.0.24
+stringzilla==5.3.2
+simsimd==6.5.16
